@@ -1,0 +1,3 @@
+-- 001: starting point. Your Week 1 tables go in new files: 002_merchants.sql, 003_payments.sql, ...
+-- Never edit a migration that has already been applied; add a new one instead.
+CREATE EXTENSION IF NOT EXISTS pgcrypto;  -- gives gen_random_uuid() for IDs
