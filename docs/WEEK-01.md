@@ -10,16 +10,11 @@
 - [ ] Read `src/app.ts`, `scripts/migrate.ts` and `test/health.test.ts`. Note anything you don't understand and ask.
 - [ ] Create the empty repo on GitHub and push. Check that the **CI** tab goes green.
 
-## Day 1 — Design before you code (45 min, no code)
+## Day 1 — Learn, then design (about 90 min, no code)
 
-Write `docs/design-week-01.md` with your answers. Short is fine.
-
-- [ ] **Tables:** what columns do `merchants`, `api_keys` and `payments` need? Types, nullability, which ones are unique?
-- [ ] **Money:** how will you store ₹499.50? (Hint: never as a float. Why?)
-- [ ] **API keys:** if your database leaked tomorrow, what should an attacker *not* be able to do? So what do you store: the key, or something derived from it?
-- [ ] **Payment statuses:** list them and draw the arrows between them (created → ...). Which moves are never allowed?
-
-Send me the file before Day 2. I'll review it like a design review at work.
+- [ ] Read `docs/lessons/01-tables-money-keys-states.md`: designing tables, storing money, storing API keys safely, payment states
+- [ ] Fill in `docs/design-week-01.md`: write the `api_keys` and `payments` tables (the `merchants` table is a worked example) and answer the 9 short questions
+- [ ] Send it to me for review before Day 2. Anything unclear in the lesson, ask first
 
 ## Day 2 — Merchants and API keys
 
@@ -51,7 +46,7 @@ Send me the file before Day 2. I'll review it like a design review at work.
 
 The classic payments question: the merchant's server sends `POST /payments`, the network drops the response, and it retries. **Without protection, the customer is charged twice.**
 
-- [ ] Read the system design lesson on idempotency (I'll set it up when you reach this point)
+- [ ] Read the idempotency lesson (`docs/lessons/02-idempotency.md`, set up before the weekend)
 - [ ] Accept an `Idempotency-Key` header on `POST /v1/payments`
 - [ ] Same key + same body → return the **original** response, create nothing new
 - [ ] Same key + different body → `422`
