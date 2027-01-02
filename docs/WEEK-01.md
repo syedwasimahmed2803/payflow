@@ -18,6 +18,8 @@
 
 ## Day 2 — Merchants and API keys
 
+- [ ] Read and follow `docs/lessons/02-first-endpoint.md` (migration, transactions, zod, the route, isolated tests)
+
 - [ ] Migration `002_merchants.sql`: `merchants` and `api_keys` tables
 - [ ] `POST /v1/merchants` with `{ "name": "..." }` → creates the merchant and returns a key like `sk_test_<random>` **once**. Store only its SHA-256 hash.
 - [ ] Validate the body with zod; return `400` with a clear error shape on bad input
@@ -46,7 +48,7 @@
 
 The classic payments question: the merchant's server sends `POST /payments`, the network drops the response, and it retries. **Without protection, the customer is charged twice.**
 
-- [ ] Read the idempotency lesson (`docs/lessons/02-idempotency.md`, set up before the weekend)
+- [ ] Read the idempotency lesson (`docs/lessons/03-idempotency.md`, set up before the weekend)
 - [ ] Accept an `Idempotency-Key` header on `POST /v1/payments`
 - [ ] Same key + same body → return the **original** response, create nothing new
 - [ ] Same key + different body → `422`

@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import type pg from "pg";
+import { merchantsRouter } from "./routes/merchants.js";
 
 // Builds the Express app. It takes its dependencies (the DB pool) as arguments
 // instead of importing globals, so tests can pass in a test database.
@@ -13,7 +14,7 @@ export function createApp(deps: { db: pg.Pool }) {
     res.json({ status: "ok" });
   });
 
-  // TODO (Week 1): your routes go here, e.g. app.use("/v1/merchants", merchantsRouter(deps));
+app.use("/v1/merchants", merchantsRouter(deps));
 
   // Unknown routes
   app.use((_req, res) => {
